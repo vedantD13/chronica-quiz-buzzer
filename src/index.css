@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #17243A;
+  --color-navy-light: #223452;
+  --color-gold: #C6A15B;
+  --color-gold-dark: #A8843F;
+  --color-parchment: #F3EBDD;
+  --color-parchment-dark: #E6DAC6;
+  --color-burgundy: #702F3D;
+  --color-ivory: #FFFDF7;
+  --color-slate: #566274;
+
+  --color-success: #16845B;
+  --color-danger: #D94848;
+  --color-neutral: #8A8174;
+
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    background-image: radial-gradient(
+      ellipse at top center,
+      rgba(255, 253, 247, 0.65) 0%,
+      rgba(243, 235, 221, 0) 68%
+    );
+    color: var(--color-navy);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heritage {
+    font-family: var(--font-display);
+  }
+}
+
+/* Dignified steady presence ring for active buzzer (no flashy strobe) */
+@keyframes heritage-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(198, 161, 91, 0);
+  }
+}
+
+.buzzer-pulse {
+  animation: heritage-pulse 2.4s infinite ease-in-out;
+}
+
+/* Subtle gold hairline divider */
+.archival-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 161, 91, 0.55), transparent);
+}
+
+/* Archival inset border accent */
+.archival-placard {
+  box-shadow: inset 0 0 0 1px rgba(198, 161, 91, 0.25);
+}
+
+/* Restrained parchment skeleton shimmer */
+@keyframes archival-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.archival-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(230, 218, 198, 0.7) 25%,
+    rgba(255, 253, 247, 0.95) 50%,
+    rgba(230, 218, 198, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: archival-shimmer 1.8s infinite linear;
+}
+
+/* Prevent accidental double-tap zoom & text selection on mobile buzzer */
+.touch-buzzer {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+}
